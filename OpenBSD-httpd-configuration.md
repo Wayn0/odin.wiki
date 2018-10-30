@@ -12,15 +12,15 @@ Example server configuration:
 			key "/etc/ssl/private/www.example.com.key"
 		}
 		location "/.well-known/acme-challenge/*" {
-	    	root "/acme"
-	    	request strip 2
+	    	        root "/acme"
+	    	        request strip 2
 	  	}
-		#index.php is the entry point of the application and runs the php fastcgi.
+		# index.php
 		location match "index.php" {
 			root { "/vhosts/www.example.com" }
 			fastcgi socket "/run/php-fpm.sock"
 		}
-		#all others locations rewrite to /index.php
+		# rewrite to /index.php
 			location match "(.*)" {
 			request rewrite "/index.php?url=$REQUEST_URI"
 		}
